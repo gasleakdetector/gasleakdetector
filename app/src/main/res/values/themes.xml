@@ -6,4 +6,8 @@
         <item name="colorAccent">@color/colorAccent</item>
         <item name="android:windowBackground">@color/backgroundColor</item>
     </style>
+
+    <style name="ThemeOverlay.App.Toolbar">
+        <item name="colorControlNormal">@color/toolbarContent</item>
+    </style>
 </resources>
