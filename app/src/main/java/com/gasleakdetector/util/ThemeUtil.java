@@ -19,7 +19,6 @@ public class ThemeUtil {
     /* Theme IDs stored in SharedPrefs. */
     public static final int THEME_DEFAULT = 0;
     public static final int THEME_DARK    = 1;
-    public static final int THEME_LIGHT   = 2;
 
     private ThemeUtil() {}
 
@@ -29,9 +28,6 @@ public class ThemeUtil {
 
     public static void applyTheme(int themeId) {
         switch (themeId) {
-            case THEME_LIGHT:
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
-                break;
             case THEME_DARK:
                 AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
                 break;

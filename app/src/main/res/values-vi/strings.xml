@@ -73,9 +73,8 @@
     <string name="section_display">Hiển thị</string>
     <string name="label_language">Ngôn ngữ</string>
     <string name="label_theme">Giao diện</string>
-    <string name="theme_default">Mặc định hệ thống</string>
+    <string name="theme_default">Mặc định</string>
     <string name="theme_dark">Tối</string>
-    <string name="theme_light">Sáng</string>
     <string name="section_advanced">Nâng cao</string>
     <string name="label_clear_cache">Xóa cache</string>
     <string name="desc_clear_cache">Xóa toàn bộ dữ liệu cache và lịch sử</string>

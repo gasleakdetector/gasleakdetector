@@ -124,9 +124,12 @@ public class SettingActivity extends AppCompatActivity {
         int theme = sharedPrefs.getTheme();
         int labelRes;
         switch (theme) {
-            case ThemeUtil.THEME_DARK:  labelRes = R.string.theme_dark;  break;
-            case ThemeUtil.THEME_LIGHT: labelRes = R.string.theme_light; break;
-            default:                    labelRes = R.string.theme_default; break;
+            case ThemeUtil.THEME_DARK:
+                labelRes = R.string.theme_dark;
+                break;
+            default:
+                labelRes = R.string.theme_default;
+                break;
         }
         themeValueText.setText(getString(labelRes));
     }
@@ -338,10 +341,9 @@ public class SettingActivity extends AppCompatActivity {
     private void showThemeDialog() {
         final String[] options = {
             getString(R.string.theme_default),
-            getString(R.string.theme_dark),
-            getString(R.string.theme_light)
+            getString(R.string.theme_dark)
         };
-        final int[] themeIds = {ThemeUtil.THEME_DEFAULT, ThemeUtil.THEME_DARK, ThemeUtil.THEME_LIGHT};
+        final int[] themeIds = {ThemeUtil.THEME_DEFAULT, ThemeUtil.THEME_DARK};
         final int current = sharedPrefs.getTheme();
         int currentIndex = 0;
         for (int i = 0; i < themeIds.length; i++) {

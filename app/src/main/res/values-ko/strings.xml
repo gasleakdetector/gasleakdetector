@@ -73,9 +73,8 @@
     <string name="section_display">화면</string>
     <string name="label_language">언어</string>
     <string name="label_theme">테마</string>
-    <string name="theme_default">시스템 기본값</string>
+    <string name="theme_default">기본값</string>
     <string name="theme_dark">어두움</string>
-    <string name="theme_light">밝음</string>
     <string name="section_advanced">고급</string>
     <string name="label_clear_cache">캐시 지우기</string>
     <string name="desc_clear_cache">캐시된 모든 데이터 및 기록 삭제</string>
