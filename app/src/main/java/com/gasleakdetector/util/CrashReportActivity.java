@@ -8,7 +8,6 @@
  */
 package com.gasleakdetector.util;
 
-import android.app.Activity;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -21,6 +20,7 @@ import android.widget.Button;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
 import java.io.File;
 import java.io.FileInputStream;
 
@@ -37,10 +37,10 @@ import java.io.FileInputStream;
  *   <activity
  *       android:name=".util.CrashReportActivity"
  *       android:exported="false"
- *       android:theme="@android:style/Theme.Material.Light.Dialog.Alert"
+ *       android:theme="@style/AppTheme.CrashReport"
  *       android:documentLaunchMode="intoExisting" />
  */
-public class CrashReportActivity extends Activity {
+public class CrashReportActivity extends AppCompatActivity {
 
     private static final String TAG           = "CrashReportActivity";
     private static final String GITHUB_ISSUES =

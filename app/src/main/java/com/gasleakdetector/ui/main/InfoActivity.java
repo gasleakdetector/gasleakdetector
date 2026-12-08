@@ -19,7 +19,6 @@ import com.gasleakdetector.BuildConfig;
 import com.gasleakdetector.R;
 import com.gasleakdetector.data.prefs.SharedPrefs;
 import com.gasleakdetector.util.LocaleHelper;
-import com.gasleakdetector.util.ThemeUtil;
 
 public class InfoActivity extends AppCompatActivity {
 
@@ -31,7 +30,6 @@ public class InfoActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        ThemeUtil.applyTheme(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_info);
 

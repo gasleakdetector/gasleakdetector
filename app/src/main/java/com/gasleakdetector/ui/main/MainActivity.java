@@ -41,7 +41,6 @@ import com.gasleakdetector.data.websocket.WebSocketManager;
 import com.gasleakdetector.service.AppForegroundService;
 import com.gasleakdetector.ui.dialog.ConfigDialog;
 import com.gasleakdetector.util.LocaleHelper;
-import com.gasleakdetector.util.ThemeUtil;
 
 /**
  * MainActivity: shell activity.
@@ -105,7 +104,6 @@ public class MainActivity extends AppCompatActivity
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        ThemeUtil.applyTheme(this);
         super.onCreate(savedInstanceState);
         sharedPrefs      = new SharedPrefs(this);
         webSocketManager = new WebSocketManager(this);
@@ -374,7 +372,7 @@ public class MainActivity extends AppCompatActivity
     }
 
     private void setActiveTab(boolean isHome) {
-        int activeColor   = ContextCompat.getColor(this, R.color.colorPrimary);
+        int activeColor   = ContextCompat.getColor(this, R.color.menuActiveText);
         int inactiveColor = ContextCompat.getColor(this, R.color.menuInactiveText);
         int activeBg      = ContextCompat.getColor(this, R.color.menuActiveBackground);
 

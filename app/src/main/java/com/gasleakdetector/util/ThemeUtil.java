@@ -10,8 +10,8 @@
  */
 package com.gasleakdetector.util;
 
-import android.app.Activity;
-import com.gasleakdetector.R;
+import android.content.Context;
+import androidx.appcompat.app.AppCompatDelegate;
 import com.gasleakdetector.data.prefs.SharedPrefs;
 
 public class ThemeUtil {
@@ -21,25 +21,23 @@ public class ThemeUtil {
     public static final int THEME_DARK    = 1;
     public static final int THEME_LIGHT   = 2;
 
-    /**
-     * Applies the theme saved in SharedPrefs.
-     * Must be called before super.onCreate() and setContentView().
-     */
-    public static void applyTheme(Activity activity) {
-        applyTheme(activity, new SharedPrefs(activity).getTheme());
+    private ThemeUtil() {}
+
+    public static void applyTheme(Context context) {
+        applyTheme(new SharedPrefs(context).getTheme());
     }
 
-    public static void applyTheme(Activity activity, int themeId) {
+    public static void applyTheme(int themeId) {
         switch (themeId) {
             case THEME_LIGHT:
-                activity.setTheme(R.style.AppTheme);
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
                 break;
             case THEME_DARK:
-                activity.setTheme(R.style.AppTheme_Dark);
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
                 break;
             case THEME_DEFAULT:
             default:
-                activity.setTheme(R.style.AppTheme_Default);
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
                 break;
         }
     }

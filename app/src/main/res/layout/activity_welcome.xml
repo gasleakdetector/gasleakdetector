@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FAF9FE">
+    android:background="@color/welcomeBackground">
 
     <TextView
         android:id="@+id/tv_welcome_title"
@@ -14,7 +14,7 @@
         android:layout_marginTop="52dp"
         android:layout_marginEnd="32dp"
         android:text="@string/welcome_title"
-        android:textColor="#1B4332"
+        android:textColor="@color/welcomeTitle"
         android:textSize="36sp"
         android:textStyle="bold"
         android:fontFamily="sans-serif-medium"
@@ -47,7 +47,7 @@
         android:layout_marginEnd="32dp"
         android:layout_marginBottom="24dp"
         android:text="@string/welcome_description"
-        android:textColor="#2D6A4F"
+        android:textColor="@color/welcomeDescription"
         android:textSize="18sp"
         android:lineSpacingExtra="4dp"
         app:layout_constraintStart_toStartOf="parent"
@@ -64,7 +64,7 @@
         android:paddingEnd="36dp"
         android:text="@string/welcome_btn_continue"
         android:textSize="15sp"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/onWelcomeButton"
         android:letterSpacing="0.08"
         android:background="@drawable/btn_continue_ripple"
         android:stateListAnimator="@null"

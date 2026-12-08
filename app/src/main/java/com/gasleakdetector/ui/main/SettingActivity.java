@@ -65,7 +65,6 @@ public class SettingActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        ThemeUtil.applyTheme(this);
         super.onCreate(savedInstanceState);
         sharedPrefs  = new SharedPrefs(this);
         localStorage = new LocalDataStorage(this);
@@ -360,10 +359,8 @@ public class SettingActivity extends AppCompatActivity {
                     int newTheme = themeIds[selected[0]];
                     if (newTheme == sharedPrefs.getTheme()) return;
                     sharedPrefs.setTheme(newTheme);
+                    ThemeUtil.applyTheme(newTheme);
                     updateThemeLabel();
-                    Intent intent = new Intent(SettingActivity.this, MainActivity.class);
-                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                    startActivity(intent);
                 }
             })
             .setNegativeButton(getString(R.string.btn_cancel), null)
@@ -416,6 +413,7 @@ public class SettingActivity extends AppCompatActivity {
                 public void onClick(DialogInterface dialog, int which) {
                     sharedPrefs.resetToDefaults();
                     loadSettings();
+                    ThemeUtil.applyTheme(sharedPrefs.getTheme());
                     Toast.makeText(SettingActivity.this, getString(R.string.toast_settings_reset), Toast.LENGTH_SHORT).show();
                 }
             })
