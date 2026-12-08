@@ -7,7 +7,7 @@
         <item name="android:windowBackground">@color/backgroundColor</item>
     </style>
 
-    <style name="ThemeOverlay.App.Toolbar">
+    <style name="ToolbarThemeOverlay">
         <item name="colorControlNormal">@color/toolbarContent</item>
     </style>
 </resources>

@@ -18,7 +18,7 @@
             android:layout_height="?attr/actionBarSize"
             android:background="?attr/colorPrimary"
             android:elevation="4dp"
-            android:theme="@style/ThemeOverlay.App.Toolbar"
+            android:theme="@style/ToolbarThemeOverlay"
             app:contentInsetStart="0dp"
             app:contentInsetStartWithNavigation="0dp">
 
