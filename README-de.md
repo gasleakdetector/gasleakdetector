@@ -4,10 +4,11 @@
 
 <p align="center">
   <img alt="License" src="https://img.shields.io/github/license/gasleakdetector/gasleakdetector?color=04A8F4&style=flat-square"/>
-  <img alt="Version" src="https://img.shields.io/badge/version-1.0.3-04A8F4?style=flat-square"/>
+  <img alt="Version" src="https://img.shields.io/badge/version-1.1.0-04A8F4?style=flat-square"/>
   <img alt="Min SDK" src="https://img.shields.io/badge/min%20SDK-21-04A8F4?style=flat-square&logo=android"/>
   <img alt="Build" src="https://img.shields.io/github/actions/workflow/status/gasleakdetector/gasleakdetector/build.yml?style=flat-square&color=04A8F4"/>
   <img alt="Last commit" src="https://img.shields.io/github/last-commit/gasleakdetector/gasleakdetector?color=04A8F4&style=flat-square"/>
+  <img alt="Codecov" src="https://img.shields.io/codecov/c/github/gasleakdetector/gasleakdetector?style=flat-square&color=04A8F4&token=8YNZA83J34"/>
 </p>
 
 <div align="center">
@@ -48,7 +49,7 @@ Das System besteht aus drei unabhängigen Repositories, die eine Pipeline bilden
 
 ## Gesamtprojekt einrichten
 
-Eine detaillierte Anleitung zur Einrichtung des gesamten Projekts finden Sie [hier](Tutorial/README-de.md)
+Eine detaillierte Anleitung zur Einrichtung des gesamten Projekts finden Sie [hier](setup/README-de.md)
 
 ## Systemablauf
 

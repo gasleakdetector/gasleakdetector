@@ -4,10 +4,11 @@
 
 <p align="center">
   <img alt="License" src="https://img.shields.io/github/license/gasleakdetector/gasleakdetector?color=04A8F4&style=flat-square"/>
-  <img alt="Version" src="https://img.shields.io/badge/version-1.0.3-04A8F4?style=flat-square"/>
+  <img alt="Version" src="https://img.shields.io/badge/version-1.1.0-04A8F4?style=flat-square"/>
   <img alt="Min SDK" src="https://img.shields.io/badge/min%20SDK-21-04A8F4?style=flat-square&logo=android"/>
   <img alt="Build" src="https://img.shields.io/github/actions/workflow/status/gasleakdetector/gasleakdetector/build.yml?style=flat-square&color=04A8F4"/>
   <img alt="Last commit" src="https://img.shields.io/github/last-commit/gasleakdetector/gasleakdetector?color=04A8F4&style=flat-square"/>
+  <img alt="Codecov" src="https://img.shields.io/codecov/c/github/gasleakdetector/gasleakdetector?style=flat-square&color=04A8F4&token=8YNZA83J34"/>
 </p>
 
 <div align="center">
@@ -32,11 +33,6 @@
 
 ## Overview
 
-<p>
-  <a href="https://hosted.weblate.org/engage/gas-leak-detector/">
-    <img alt="Translation Status" src="https://hosted.weblate.org/widgets/gas-leak-detector/-/svg-badge.svg"/>
-  </a>
-</p>
 
 Gas Leak Detector is a full-stack IoT safety system. An MQ-6 sensor on an ESP8266 continuously samples ambient gas levels and pushes readings to a serverless Vercel API. Data is persisted in Supabase and streamed in real time to the Android app via WebSocket - no polling, no delay.
 
@@ -52,9 +48,9 @@ The system is composed of three independent repositories that form one pipeline:
 
 [Watch Demo Video](https://www.youtube.com/watch?v=RLNf9Zphb1I)
 
-## Setup Full Project
+## Setup Project
 
-You can view a detailed guide on how to set up the entire project [Here](Tutorial/README.md)
+You can view a detailed guide on how to set up the entire project [Here](setup/README.md)
 
 ## System Flow
 

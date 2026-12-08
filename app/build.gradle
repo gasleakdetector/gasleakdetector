@@ -1,21 +1,22 @@
 apply plugin: 'com.android.application'
 apply plugin: 'com.diffplug.spotless'
+apply plugin: 'jacoco'
 
 android {
     namespace 'com.gasleakdetector'
-    compileSdk 33
+    compileSdk 35
 
     defaultConfig {
         applicationId "com.gasleakdetector"
-        minSdk 21
-        targetSdk 33
-        versionCode 4
-        versionName "1.0.3"
+        minSdk 23
+        targetSdk 35
+        versionCode 5
+        versionName "1.1.0"
     }
 
     signingConfigs {
         release {
-            storeFile     file(System.getenv("KEYSTORE_PATH") ?: "keystore.jks")
+            storeFile     file(System.getenv("KEYSTORE_PATH") ?: "keystore.p12")
             storePassword System.getenv("KEYSTORE_PASSWORD") ?: ""
             keyAlias      System.getenv("KEY_ALIAS") ?: ""
             keyPassword   System.getenv("KEY_PASSWORD") ?: ""
@@ -32,7 +33,9 @@ android {
                     'proguard-android-optimize.txt'
             ), 'proguard-rules.pro'
 
-            signingConfig signingConfigs.release
+            if (System.getenv("KEYSTORE_PATH") != null) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 
@@ -46,6 +49,40 @@ android {
     }
 }
 
+jacoco {
+    toolVersion = "0.8.12"
+}
+
+tasks.register('jacocoTestReport', JacocoReport) {
+    dependsOn 'testDebugUnitTest'
+
+    reports {
+        xml.required = true
+        html.required = true
+    }
+
+    def fileFilter = ['**/R.class', '**/R$*.class', '**/BuildConfig.*', '**/Manifest*.*',
+                      '**/*Test*.*', 'android/**/*.*']
+    def debugTree = fileTree(dir: "${project.buildDir}/intermediates/javac/debug/classes", excludes: fileFilter)
+    def mainSrc = "${project.projectDir}/src/main/java"
+
+    sourceDirectories.setFrom(files([mainSrc]))
+    classDirectories.setFrom(files([debugTree]))
+    executionData.setFrom(fileTree(dir: project.buildDir, includes: [
+            'jacoco/testDebugUnitTest.exec',
+            'outputs/code-coverage/connected/*coverage.ec'
+    ]))
+}
+
+configurations.all {
+    resolutionStrategy {
+
+        force 'org.jetbrains.kotlin:kotlin-stdlib:2.5.0'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.5.0'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.4.21'
+    }
+}
+
 spotless {
     java {
         googleJavaFormat()
@@ -54,12 +91,12 @@ spotless {
 }
 
 dependencies {
-    implementation('androidx.appcompat:appcompat:1.6.1') {
+    implementation('androidx.appcompat:appcompat:1.8.0') {
         exclude group: 'androidx.annotation', module: 'annotation-experimental'
     }
     implementation 'androidx.drawerlayout:drawerlayout:1.2.0'
-    implementation 'com.google.android.material:material:1.9.0'
-    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'com.google.android.material:material:1.14.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
 
     implementation('org.java-websocket:Java-WebSocket:1.6.0') {
         exclude group: 'org.slf4j', module: 'slf4j-api'
@@ -69,6 +106,6 @@ dependencies {
     implementation 'org.slf4j:slf4j-android:1.7.36'
 
     testImplementation 'junit:junit:4.13.2'
-    androidTestImplementation 'androidx.test:runner:1.5.2'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    androidTestImplementation 'androidx.test:runner:1.7.0'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
 }

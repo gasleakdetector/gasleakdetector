@@ -4,10 +4,11 @@
 
 <p align="center">
   <img alt="License" src="https://img.shields.io/github/license/gasleakdetector/gasleakdetector?color=04A8F4&style=flat-square"/>
-  <img alt="Version" src="https://img.shields.io/badge/version-1.0.3-04A8F4?style=flat-square"/>
+  <img alt="Version" src="https://img.shields.io/badge/version-1.1.0-04A8F4?style=flat-square"/>
   <img alt="Min SDK" src="https://img.shields.io/badge/min%20SDK-21-04A8F4?style=flat-square&logo=android"/>
   <img alt="Build" src="https://img.shields.io/github/actions/workflow/status/gasleakdetector/gasleakdetector/build.yml?style=flat-square&color=04A8F4"/>
   <img alt="Last commit" src="https://img.shields.io/github/last-commit/gasleakdetector/gasleakdetector?color=04A8F4&style=flat-square"/>
+  <img alt="Codecov" src="https://img.shields.io/codecov/c/github/gasleakdetector/gasleakdetector?style=flat-square&color=04A8F4&token=8YNZA83J34"/>
 </p>
 
 <div align="center">
@@ -48,7 +49,7 @@ Gas Leak Detector는 풀스택 IoT 안전 시스템입니다. ESP8266의 MQ-6 �
 
 ## 전체 프로젝트 설정
 
-전체 프로젝트 설정 방법에 대한 자세한 가이드는 [여기](Tutorial/README-ko.md)에서 확인하세요
+전체 프로젝트 설정 방법에 대한 자세한 가이드는 [여기](setup/README-ko.md)에서 확인하세요
 
 ## 시스템 흐름
 
