@@ -23,11 +23,7 @@ public class ThemeUtil {
     private ThemeUtil() {}
 
     public static void applyTheme(Context context) {
-        applyTheme(new SharedPrefs(context).getTheme());
-    }
-
-    public static void applyTheme(int themeId) {
-        switch (themeId) {
+        switch (new SharedPrefs(context).getTheme()) {
             case THEME_DARK:
                 AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
                 break;

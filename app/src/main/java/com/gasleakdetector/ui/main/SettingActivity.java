@@ -27,6 +27,7 @@ import com.gasleakdetector.R;
 import com.gasleakdetector.data.local.LocalDataStorage;
 import com.gasleakdetector.data.model.GasStatus;
 import com.gasleakdetector.data.prefs.SharedPrefs;
+import com.gasleakdetector.service.AppForegroundService;
 import com.gasleakdetector.util.LocaleHelper;
 import com.gasleakdetector.util.ThemeUtil;
 
@@ -361,11 +362,23 @@ public class SettingActivity extends AppCompatActivity {
                     int newTheme = themeIds[selected[0]];
                     if (newTheme == sharedPrefs.getTheme()) return;
                     sharedPrefs.setTheme(newTheme);
-                    ThemeUtil.applyTheme(newTheme);
                     updateThemeLabel();
+                    showThemeRestartDialog();
                 }
             })
             .setNegativeButton(getString(R.string.btn_cancel), null)
+            .show();
+    }
+
+    private void showThemeRestartDialog() {
+        new AlertDialog.Builder(this)
+            .setMessage(getString(R.string.restart_to_apply_theme))
+            .setPositiveButton(getString(R.string.btn_restart), new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    AppForegroundService.exit(SettingActivity.this);
+                }
+            })
             .show();
     }
 
@@ -413,10 +426,11 @@ public class SettingActivity extends AppCompatActivity {
             .setPositiveButton(getString(R.string.btn_reset), new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
+                    int previousTheme = sharedPrefs.getTheme();
                     sharedPrefs.resetToDefaults();
                     loadSettings();
-                    ThemeUtil.applyTheme(sharedPrefs.getTheme());
                     Toast.makeText(SettingActivity.this, getString(R.string.toast_settings_reset), Toast.LENGTH_SHORT).show();
+                    if (previousTheme != sharedPrefs.getTheme()) showThemeRestartDialog();
                 }
             })
             .setNegativeButton(getString(R.string.btn_cancel), null)

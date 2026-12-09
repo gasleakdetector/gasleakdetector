@@ -50,6 +50,12 @@ public class AppForegroundService extends Service {
         ctx.startService(i);
     }
 
+    public static void exit(Context ctx) {
+        Intent i = new Intent(ctx, AppForegroundService.class);
+        i.setAction(ACTION_EXIT);
+        ctx.startService(i);
+    }
+
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         String action = intent != null ? intent.getAction() : null;

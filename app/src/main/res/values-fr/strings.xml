@@ -58,6 +58,7 @@
     <string name="btn_reset">Réinitialiser</string>
     <string name="btn_ok">OK</string>
     <string name="btn_cancel">Annuler</string>
+    <string name="btn_restart">Redémarrer</string>
     <string name="btn_clear">Effacer</string>
     <string name="settings_title">Paramètres</string>
     <string name="section_notifications">Notifications</string>
@@ -75,6 +76,7 @@
     <string name="label_theme">Thème</string>
     <string name="theme_default">Par défaut</string>
     <string name="theme_dark">Sombre</string>
+    <string name="restart_to_apply_theme">Redémarrez l'application pour appliquer le nouveau thème.</string>
     <string name="section_advanced">Avancé</string>
     <string name="label_clear_cache">Vider le cache</string>
     <string name="desc_clear_cache">Effacer toutes les données en cache et les enregistrements historiques</string>
