@@ -27,6 +27,7 @@ import com.gasleakdetector.R;
 import com.gasleakdetector.data.local.LocalDataStorage;
 import com.gasleakdetector.data.model.GasStatus;
 import com.gasleakdetector.data.prefs.SharedPrefs;
+import com.gasleakdetector.service.AppForegroundService;
 import com.gasleakdetector.util.LocaleHelper;
 import com.gasleakdetector.util.ThemeUtil;
 
@@ -38,6 +39,8 @@ public class SettingActivity extends AppCompatActivity {
     private Switch   keepAppRunningSwitch;
     private View     clearCacheButton;
     private View     resetDefaultsButton;
+    private View     themeButton;
+    private TextView themeValueText;
     private View     languageButton;
     private TextView languageValueText;
     private View     warningThresholdButton;
@@ -63,7 +66,6 @@ public class SettingActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        ThemeUtil.applyTheme(this);
         super.onCreate(savedInstanceState);
         sharedPrefs  = new SharedPrefs(this);
         localStorage = new LocalDataStorage(this);
@@ -85,6 +87,8 @@ public class SettingActivity extends AppCompatActivity {
         keepAppRunningSwitch = findViewById(R.id.keepAppRunningSwitch);
         clearCacheButton        = findViewById(R.id.clearCacheButton);
         resetDefaultsButton     = findViewById(R.id.resetDefaultsButton);
+        themeButton             = findViewById(R.id.themeButton);
+        themeValueText          = findViewById(R.id.themeValueText);
         languageButton          = findViewById(R.id.languageButton);
         languageValueText       = findViewById(R.id.languageValueText);
         warningThresholdButton  = findViewById(R.id.warningThresholdButton);
@@ -103,6 +107,7 @@ public class SettingActivity extends AppCompatActivity {
         autoStreamSwitch.setChecked(sharedPrefs.getAutoStreamEnabled());
         keepAppRunningSwitch.setChecked(sharedPrefs.getKeepAppRunning());
         updateLanguageLabel();
+        updateThemeLabel();
         updateThresholdLabels();
         updateAlertMinLevelLabel();
         updateAlertDelayLabel();
@@ -114,6 +119,20 @@ public class SettingActivity extends AppCompatActivity {
             if (LANG_CODES[i].equals(current)) { languageValueText.setText(LANG_LABELS[i]); return; }
         }
         languageValueText.setText(LANG_LABELS[0]);
+    }
+
+    private void updateThemeLabel() {
+        int theme = sharedPrefs.getTheme();
+        int labelRes;
+        switch (theme) {
+            case ThemeUtil.THEME_DARK:
+                labelRes = R.string.theme_dark;
+                break;
+            default:
+                labelRes = R.string.theme_default;
+                break;
+        }
+        themeValueText.setText(getString(labelRes));
     }
 
     private void updateThresholdLabels() {
@@ -180,6 +199,10 @@ public class SettingActivity extends AppCompatActivity {
 
         languageButton.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { showLanguageDialog(); }
+        });
+
+        themeButton.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { showThemeDialog(); }
         });
 
         warningThresholdButton.setOnClickListener(new View.OnClickListener() {
@@ -316,6 +339,49 @@ public class SettingActivity extends AppCompatActivity {
             .show();
     }
 
+    private void showThemeDialog() {
+        final String[] options = {
+            getString(R.string.theme_default),
+            getString(R.string.theme_dark)
+        };
+        final int[] themeIds = {ThemeUtil.THEME_DEFAULT, ThemeUtil.THEME_DARK};
+        final int current = sharedPrefs.getTheme();
+        int currentIndex = 0;
+        for (int i = 0; i < themeIds.length; i++) {
+            if (themeIds[i] == current) { currentIndex = i; break; }
+        }
+        final int[] selected = {currentIndex};
+        new AlertDialog.Builder(this)
+            .setTitle(getString(R.string.label_theme))
+            .setSingleChoiceItems(options, selected[0], new DialogInterface.OnClickListener() {
+                @Override public void onClick(DialogInterface dialog, int which) { selected[0] = which; }
+            })
+            .setPositiveButton(getString(R.string.btn_ok), new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    int newTheme = themeIds[selected[0]];
+                    if (newTheme == sharedPrefs.getTheme()) return;
+                    sharedPrefs.setTheme(newTheme);
+                    updateThemeLabel();
+                    showThemeRestartDialog();
+                }
+            })
+            .setNegativeButton(getString(R.string.btn_cancel), null)
+            .show();
+    }
+
+    private void showThemeRestartDialog() {
+        new AlertDialog.Builder(this)
+            .setMessage(getString(R.string.restart_to_apply_theme))
+            .setPositiveButton(getString(R.string.btn_restart), new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    AppForegroundService.exit(SettingActivity.this);
+                }
+            })
+            .show();
+    }
+
     private void showLanguageDialog() {
         String current = sharedPrefs.getLanguage();
         final int[] selected = {0};
@@ -360,9 +426,11 @@ public class SettingActivity extends AppCompatActivity {
             .setPositiveButton(getString(R.string.btn_reset), new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
+                    int previousTheme = sharedPrefs.getTheme();
                     sharedPrefs.resetToDefaults();
                     loadSettings();
                     Toast.makeText(SettingActivity.this, getString(R.string.toast_settings_reset), Toast.LENGTH_SHORT).show();
+                    if (previousTheme != sharedPrefs.getTheme()) showThemeRestartDialog();
                 }
             })
             .setNegativeButton(getString(R.string.btn_cancel), null)

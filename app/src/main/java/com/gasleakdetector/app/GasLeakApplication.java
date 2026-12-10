@@ -17,6 +17,7 @@ import com.gasleakdetector.data.prefs.SharedPrefs;
 import com.gasleakdetector.notification.NotificationChannelManager;
 import com.gasleakdetector.util.CrashHandler;
 import com.gasleakdetector.util.LocaleHelper;
+import com.gasleakdetector.util.ThemeUtil;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -39,6 +40,7 @@ public class GasLeakApplication extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        ThemeUtil.applyTheme(this);
         CrashHandler.init(this);
         try {
             NotificationChannelManager.createChannels(this);

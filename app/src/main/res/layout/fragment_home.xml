@@ -8,14 +8,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/backgroundDark">
+    android:background="@color/backgroundColor">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/current_reading"
         android:textSize="@dimen/text_title"
-        android:textColor="@color/onBackgroundDark"
+        android:textColor="@color/textPrimary"
         android:gravity="center"
         android:paddingTop="@dimen/section_padding_top"
         android:paddingBottom="@dimen/section_padding_bottom"/>
@@ -46,7 +46,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/status_placeholder"
                 android:textSize="@dimen/text_reading_large"
-                android:textColor="@color/onBackgroundDark"
+                android:textColor="@color/textPrimary"
                 android:fontFamily="sans-serif-light"/>
 
             <TextView
@@ -99,7 +99,7 @@
             android:layout_height="wrap_content"
             android:text="@string/tap_chart_hint"
             android:textSize="@dimen/text_hint"
-            android:textColor="@color/onBackgroundDark"
+            android:textColor="@color/textPrimary"
             android:alpha="0.7"
             android:gravity="center"
             android:maxLines="2"

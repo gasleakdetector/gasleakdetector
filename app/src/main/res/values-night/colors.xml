@@ -1,20 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    
     <color name="statusNormal">#4CAF50</color>
     <color name="statusWarning">#FF9800</color>
     <color name="statusDanger">#F44336</color>
-    
-    
+
     <color name="colorPrimary">#1976D2</color>
     <color name="colorPrimaryDark">#0D47A1</color>
     <color name="colorAccent">#FF5722</color>
-    
-    
+
     <color name="textPrimary">#FFFFFF</color>
     <color name="textSecondary">#B0B0B0</color>
-    
-    
+    <color name="toolbarContent">#FFFFFF</color>
+
+    <color name="backgroundLight">#121212</color>
+    <color name="backgroundDark">#121212</color>
+    <color name="surfaceLight">#1E1E1E</color>
+    <color name="surfaceDark">#1E1E1E</color>
+    <color name="onBackgroundLight">#FFFFFF</color>
+    <color name="onBackgroundDark">#FFFFFF</color>
+    <color name="divider">#424242</color>
+
     <color name="backgroundColor">#121212</color>
     <color name="cardBackground">#1E1E1E</color>
+    <color name="menuInactiveText">#B0B0B0</color>
+    <color name="menuActiveText">#64B5F6</color>
+    <color name="menuActiveBackground">#331976D2</color>
+
+    <color name="chartBackground">#0D0D0D</color>
+    <color name="chartAxisText">#FFFFFF</color>
+    <color name="chartLabelText">#AAFFFFFF</color>
+    <color name="chartSelectedNode">#FFFFFF</color>
+    <color name="statsRowDivider">#11FFFFFF</color>
+    <color name="statsTextPrimary">#FFFFFFFF</color>
+    <color name="statsTextSecondary">#CCFFFFFF</color>
+    <color name="gaugeTrack">#424242</color>
+
+    <color name="inputBackground">#1E1E1E</color>
+    <color name="inputBorder">#555555</color>
+    <color name="welcomeBackground">#121212</color>
+    <color name="welcomeTitle">#FFFFFF</color>
+    <color name="welcomeDescription">#B0B0B0</color>
+    <color name="welcomeButton">#4A7C59</color>
+    <color name="onWelcomeButton">#FFFFFF</color>
 </resources>

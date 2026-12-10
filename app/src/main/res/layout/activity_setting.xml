@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/backgroundDark">
+    android:background="@color/backgroundColor">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -19,6 +19,7 @@
             android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@drawable/ic_back"
+            android:tint="@color/toolbarContent"
             android:scaleType="fitCenter"
             android:padding="12dp"
             android:contentDescription="@string/back_content_description"/>
@@ -27,7 +28,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/settings_title"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/textPrimary"
             android:textSize="18sp"
             android:textStyle="bold"/>
     </LinearLayout>
@@ -35,7 +36,7 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/backgroundDark">
+        android:background="@color/backgroundColor">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -48,7 +49,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/settings_title"
                 android:textSize="24sp"
-                android:textColor="@color/onBackgroundDark"
+                android:textColor="@color/textPrimary"
                 android:textStyle="bold"
                 android:paddingBottom="24dp"/>
 
@@ -57,7 +58,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/section_notifications"
                 android:textSize="18sp"
-                android:textColor="@color/onBackgroundDark"
+                android:textColor="@color/textPrimary"
                 android:textStyle="bold"
                 android:paddingBottom="8dp"/>
 
@@ -65,7 +66,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:background="@color/surfaceDark"
+                android:background="@color/cardBackground"
                 android:padding="16dp"
                 android:gravity="center_vertical"
                 android:layout_marginBottom="8dp">
@@ -76,7 +77,7 @@
                     android:layout_weight="1"
                     android:text="@string/label_enable_alerts"
                     android:textSize="16sp"
-                    android:textColor="@color/onBackgroundDark"/>
+                    android:textColor="@color/textPrimary"/>
 
                 <Switch
                     android:id="@+id/notificationSwitch"
@@ -90,7 +91,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/desc_enable_alerts"
                 android:textSize="14sp"
-                android:textColor="@color/onBackgroundDark"
+                android:textColor="@color/textPrimary"
                 android:alpha="0.7"
                 android:paddingBottom="24dp"
                 android:paddingLeft="16dp"
@@ -101,7 +102,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/section_data"
                 android:textSize="18sp"
-                android:textColor="@color/onBackgroundDark"
+                android:textColor="@color/textPrimary"
                 android:textStyle="bold"
                 android:paddingBottom="8dp"/>
 
@@ -109,7 +110,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:background="@color/surfaceDark"
+                android:background="@color/cardBackground"
                 android:padding="16dp"
                 android:gravity="center_vertical"
                 android:layout_marginBottom="8dp">
@@ -120,7 +121,7 @@
                     android:layout_weight="1"
                     android:text="@string/label_auto_refresh"
                     android:textSize="16sp"
-                    android:textColor="@color/onBackgroundDark"/>
+                    android:textColor="@color/textPrimary"/>
 
                 <Switch
                     android:id="@+id/autoRefreshSwitch"
@@ -134,7 +135,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/desc_auto_refresh"
                 android:textSize="14sp"
-                android:textColor="@color/onBackgroundDark"
+                android:textColor="@color/textPrimary"
                 android:alpha="0.7"
                 android:paddingBottom="8dp"
                 android:paddingLeft="16dp"
@@ -144,7 +145,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:background="@color/surfaceDark"
+                android:background="@color/cardBackground"
                 android:padding="16dp"
                 android:gravity="center_vertical"
                 android:layout_marginBottom="8dp">
@@ -155,7 +156,7 @@
                     android:layout_weight="1"
                     android:text="@string/label_auto_stream"
                     android:textSize="16sp"
-                    android:textColor="@color/onBackgroundDark"/>
+                    android:textColor="@color/textPrimary"/>
 
                 <Switch
                     android:id="@+id/autoStreamSwitch"
@@ -169,7 +170,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/desc_auto_stream"
                 android:textSize="14sp"
-                android:textColor="@color/onBackgroundDark"
+                android:textColor="@color/textPrimary"
                 android:alpha="0.7"
                 android:paddingBottom="8dp"
                 android:paddingLeft="16dp"
@@ -179,7 +180,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:background="@color/surfaceDark"
+                android:background="@color/cardBackground"
                 android:padding="16dp"
                 android:gravity="center_vertical"
                 android:layout_marginBottom="8dp">
@@ -190,7 +191,7 @@
                     android:layout_weight="1"
                     android:text="@string/label_keep_running"
                     android:textSize="16sp"
-                    android:textColor="@color/onBackgroundDark"/>
+                    android:textColor="@color/textPrimary"/>
 
                 <Switch
                     android:id="@+id/keepAppRunningSwitch"
@@ -204,7 +205,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/desc_keep_running"
                 android:textSize="14sp"
-                android:textColor="@color/onBackgroundDark"
+                android:textColor="@color/textPrimary"
                 android:alpha="0.7"
                 android:paddingBottom="24dp"
                 android:paddingLeft="16dp"
@@ -215,16 +216,54 @@
                 android:layout_height="wrap_content"
                 android:text="@string/section_display"
                 android:textSize="18sp"
-                android:textColor="@color/onBackgroundDark"
+                android:textColor="@color/textPrimary"
                 android:textStyle="bold"
                 android:paddingBottom="8dp"/>
+
+            <LinearLayout
+                android:id="@+id/themeButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="@color/cardBackground"
+                android:padding="16dp"
+                android:gravity="center_vertical"
+                android:clickable="true"
+                android:focusable="true"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/label_theme"
+                    android:textSize="16sp"
+                    android:textColor="@color/textPrimary"/>
+
+                <TextView
+                    android:id="@+id/themeValueText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@color/textPrimary"
+                    android:alpha="0.6"
+                    android:paddingEnd="8dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/chevron"
+                    android:textSize="20sp"
+                    android:textColor="@color/textPrimary"
+                    android:alpha="0.5"/>
+            </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/languageButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:background="@color/surfaceDark"
+                android:background="@color/cardBackground"
                 android:padding="16dp"
                 android:gravity="center_vertical"
                 android:clickable="true"
@@ -237,14 +276,14 @@
                     android:layout_weight="1"
                     android:text="@string/label_language"
                     android:textSize="16sp"
-                    android:textColor="@color/onBackgroundDark"/>
+                    android:textColor="@color/textPrimary"/>
 
                 <TextView
                     android:id="@+id/languageValueText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="14sp"
-                    android:textColor="@color/onBackgroundDark"
+                    android:textColor="@color/textPrimary"
                     android:alpha="0.6"
                     android:paddingEnd="8dp"/>
 
@@ -253,7 +292,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/chevron"
                     android:textSize="20sp"
-                    android:textColor="@color/onBackgroundDark"
+                    android:textColor="@color/textPrimary"
                     android:alpha="0.5"/>
             </LinearLayout>
 
@@ -262,7 +301,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/section_thresholds"
                 android:textSize="18sp"
-                android:textColor="@color/onBackgroundDark"
+                android:textColor="@color/textPrimary"
                 android:textStyle="bold"
                 android:paddingBottom="8dp"/>
 
@@ -271,7 +310,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:background="@color/surfaceDark"
+                android:background="@color/cardBackground"
                 android:padding="16dp"
                 android:gravity="center_vertical"
                 android:clickable="true"
@@ -289,14 +328,14 @@
                         android:layout_height="wrap_content"
                         android:text="@string/label_warning_threshold"
                         android:textSize="16sp"
-                        android:textColor="@color/onBackgroundDark"/>
+                        android:textColor="@color/textPrimary"/>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/desc_warning_threshold"
                         android:textSize="12sp"
-                        android:textColor="@color/onBackgroundDark"
+                        android:textColor="@color/textPrimary"
                         android:alpha="0.6"
                         android:paddingTop="2dp"/>
                 </LinearLayout>
@@ -306,7 +345,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="14sp"
-                    android:textColor="#FFB300"
+                    android:textColor="@color/statusWarning"
                     android:paddingEnd="8dp"/>
 
                 <TextView
@@ -314,7 +353,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/chevron"
                     android:textSize="20sp"
-                    android:textColor="@color/onBackgroundDark"
+                    android:textColor="@color/textPrimary"
                     android:alpha="0.5"/>
             </LinearLayout>
 
@@ -323,7 +362,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:background="@color/surfaceDark"
+                android:background="@color/cardBackground"
                 android:padding="16dp"
                 android:gravity="center_vertical"
                 android:clickable="true"
@@ -341,14 +380,14 @@
                         android:layout_height="wrap_content"
                         android:text="@string/label_danger_threshold"
                         android:textSize="16sp"
-                        android:textColor="@color/onBackgroundDark"/>
+                        android:textColor="@color/textPrimary"/>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/desc_danger_threshold"
                         android:textSize="12sp"
-                        android:textColor="@color/onBackgroundDark"
+                        android:textColor="@color/textPrimary"
                         android:alpha="0.6"
                         android:paddingTop="2dp"/>
                 </LinearLayout>
@@ -358,7 +397,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="14sp"
-                    android:textColor="#FF5252"
+                    android:textColor="@color/statusDanger"
                     android:paddingEnd="8dp"/>
 
                 <TextView
@@ -366,7 +405,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/chevron"
                     android:textSize="20sp"
-                    android:textColor="@color/onBackgroundDark"
+                    android:textColor="@color/textPrimary"
                     android:alpha="0.5"/>
             </LinearLayout>
 
@@ -376,7 +415,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/section_alert_settings"
                 android:textSize="18sp"
-                android:textColor="@color/onBackgroundDark"
+                android:textColor="@color/textPrimary"
                 android:textStyle="bold"
                 android:paddingBottom="8dp"/>
 
@@ -385,7 +424,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:background="@color/surfaceDark"
+                android:background="@color/cardBackground"
                 android:padding="16dp"
                 android:gravity="center_vertical"
                 android:clickable="true"
@@ -403,14 +442,14 @@
                         android:layout_height="wrap_content"
                         android:text="@string/label_alert_min_level"
                         android:textSize="16sp"
-                        android:textColor="@color/onBackgroundDark"/>
+                        android:textColor="@color/textPrimary"/>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/desc_alert_min_level"
                         android:textSize="12sp"
-                        android:textColor="@color/onBackgroundDark"
+                        android:textColor="@color/textPrimary"
                         android:alpha="0.6"
                         android:paddingTop="2dp"/>
                 </LinearLayout>
@@ -420,7 +459,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="14sp"
-                    android:textColor="#FFB300"
+                    android:textColor="@color/statusWarning"
                     android:paddingEnd="8dp"/>
 
                 <TextView
@@ -428,7 +467,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/chevron"
                     android:textSize="20sp"
-                    android:textColor="@color/onBackgroundDark"
+                    android:textColor="@color/textPrimary"
                     android:alpha="0.5"/>
             </LinearLayout>
 
@@ -437,7 +476,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:background="@color/surfaceDark"
+                android:background="@color/cardBackground"
                 android:padding="16dp"
                 android:gravity="center_vertical"
                 android:clickable="true"
@@ -455,14 +494,14 @@
                         android:layout_height="wrap_content"
                         android:text="@string/label_alert_delay"
                         android:textSize="16sp"
-                        android:textColor="@color/onBackgroundDark"/>
+                        android:textColor="@color/textPrimary"/>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/desc_alert_delay"
                         android:textSize="12sp"
-                        android:textColor="@color/onBackgroundDark"
+                        android:textColor="@color/textPrimary"
                         android:alpha="0.6"
                         android:paddingTop="2dp"/>
                 </LinearLayout>
@@ -472,7 +511,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="14sp"
-                    android:textColor="@color/onBackgroundDark"
+                    android:textColor="@color/textPrimary"
                     android:paddingEnd="8dp"/>
 
                 <TextView
@@ -480,7 +519,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/chevron"
                     android:textSize="20sp"
-                    android:textColor="@color/onBackgroundDark"
+                    android:textColor="@color/textPrimary"
                     android:alpha="0.5"/>
             </LinearLayout>
 
@@ -489,7 +528,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/section_advanced"
                 android:textSize="18sp"
-                android:textColor="@color/onBackgroundDark"
+                android:textColor="@color/textPrimary"
                 android:textStyle="bold"
                 android:paddingBottom="8dp"/>
 
@@ -498,7 +537,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:background="@color/surfaceDark"
+                android:background="@color/cardBackground"
                 android:padding="16dp"
                 android:gravity="center_vertical"
                 android:clickable="true"
@@ -510,14 +549,14 @@
                     android:layout_weight="1"
                     android:text="@string/label_clear_cache"
                     android:textSize="16sp"
-                    android:textColor="@color/onBackgroundDark"/>
+                    android:textColor="@color/textPrimary"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/chevron"
                     android:textSize="20sp"
-                    android:textColor="@color/onBackgroundDark"
+                    android:textColor="@color/textPrimary"
                     android:alpha="0.5"/>
             </LinearLayout>
 
@@ -526,7 +565,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/desc_clear_cache"
                 android:textSize="14sp"
-                android:textColor="@color/onBackgroundDark"
+                android:textColor="@color/textPrimary"
                 android:alpha="0.7"
                 android:paddingTop="8dp"
                 android:paddingLeft="16dp"
@@ -537,7 +576,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:background="@color/surfaceDark"
+                android:background="@color/cardBackground"
                 android:padding="16dp"
                 android:gravity="center_vertical"
                 android:clickable="true"
@@ -550,14 +589,14 @@
                     android:layout_weight="1"
                     android:text="@string/label_reset_defaults"
                     android:textSize="16sp"
-                    android:textColor="#FF5252"/>
+                    android:textColor="@color/statusDanger"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/chevron"
                     android:textSize="20sp"
-                    android:textColor="#FF5252"
+                    android:textColor="@color/statusDanger"
                     android:alpha="0.7"/>
             </LinearLayout>
 
@@ -566,7 +605,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/desc_reset_defaults"
                 android:textSize="14sp"
-                android:textColor="@color/onBackgroundDark"
+                android:textColor="@color/textPrimary"
                 android:alpha="0.7"
                 android:paddingTop="8dp"
                 android:paddingLeft="16dp"

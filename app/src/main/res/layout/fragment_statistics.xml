@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#0D0D0D">
+    android:background="@color/chartBackground">
 
     <!-- Chart -->
     <FrameLayout
@@ -20,7 +20,7 @@
             android:id="@+id/loading_overlay"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="#AA000000"
+            android:background="@color/overlayDark"
             android:visibility="gone">
 
             <TextView
@@ -29,7 +29,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:text="@string/stat_loading"
-                android:textColor="#FFFFFF"
+                android:textColor="@color/textPrimary"
                 android:textSize="16sp"/>
 
         </FrameLayout>
@@ -39,7 +39,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#44FFFFFF"/>
+        android:background="@color/divider"/>
 
     <!-- Fixed header - outside ScrollView -->
     <LinearLayout
@@ -47,7 +47,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:background="#1A4CAF50"
+        android:background="@color/menuActiveBackground"
         android:paddingTop="18dp"
         android:paddingBottom="18dp">
 
@@ -58,7 +58,7 @@
             android:text="@string/stat_col_time"
             android:gravity="center"
             android:textSize="14sp"
-            android:textColor="#FFFFFFFF"
+            android:textColor="@color/statsTextPrimary"
             android:textStyle="bold"/>
 
         <TextView
@@ -68,7 +68,7 @@
             android:text="@string/stat_col_avg"
             android:gravity="center"
             android:textSize="14sp"
-            android:textColor="#FFFFFFFF"
+            android:textColor="@color/statsTextPrimary"
             android:textStyle="bold"/>
 
     </LinearLayout>
@@ -76,7 +76,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="2dp"
-        android:background="#33FFFFFF"/>
+        android:background="@color/divider"/>
 
     <!-- Scrollable data rows -->
     <ScrollView
@@ -84,7 +84,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:background="#0D0D0D">
+        android:background="@color/backgroundColor">
 
         <LinearLayout
             android:id="@+id/table_container"
