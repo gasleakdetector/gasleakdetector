@@ -11,6 +11,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 Upcoming bug-fix release, expected around 1 February 2027.
 
+### Added
+
+ - Added setting theme selection.
+
 ### Fixed
 
 - #111: Fixed Historical API connection leaks on request failures.
