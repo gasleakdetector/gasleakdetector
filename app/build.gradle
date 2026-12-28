@@ -98,7 +98,7 @@ dependencies {
     implementation 'com.google.android.material:material:1.14.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
 
-    implementation('org.java-websocket:Java-WebSocket:1.6.0') {
+    implementation('org.java-websocket:Java-WebSocket:1.6.1') {
         exclude group: 'org.slf4j', module: 'slf4j-api'
     }
     // slf4j-android routes slf4j calls to android.util.Log; required because
